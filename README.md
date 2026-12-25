@@ -1,11 +1,11 @@
 > **SPLIT LAYOUT (2026-12-25).** This project is now three sibling repositories:
-> `src_WhisperUiCpp` (code, build, packaging), `doc_WhisperUiCpp` (this README, `manual/`, `notes/`),
-> `test_WhisperUiCpp` (`tests/`, `tools/ui_capture/`, root CMake that builds and tests everything).
-> Old path -> new path: `docs/manual/` -> `doc_WhisperUiCpp/manual/`; `packaging/arch/README.md` ->
-> `doc_WhisperUiCpp/notes/packaging_arch/README.md`; `tests/` and `tools/ui_capture/` -> `test_WhisperUiCpp/`;
-> `Vk_Canvas_Lb_LAW` -> `../src_VkCanvasLbLaw`; `vulkan_font_engine` -> `../src_VulkanFontEngine`;
-> `vk_compute` -> `../src_VkCompute`; the submodule `first_party/audio_engine` now points to `src_AudioEngine`.
-> Run the tests with `cmake -S test_WhisperUiCpp -B build -G Ninja && cmake --build build && ctest --test-dir build`.
+> `src-whisper-ui` (code, build, packaging), `doc-whisper-ui` (this README, `manual/`, `notes/`),
+> `test-whisper-ui` (`tests/`, `tools/ui_capture/`, root CMake that builds and tests everything).
+> Old path -> new path: `docs/manual/` -> `doc-whisper-ui/manual/`; `packaging/arch/README.md` ->
+> `doc-whisper-ui/notes/packaging_arch/README.md`; `tests/` and `tools/ui_capture/` -> `test-whisper-ui/`;
+> `Vk_Canvas_Lb_LAW` -> `../src-vulkan-canvas-engine`; `vulkan_font_engine` -> `../src-vulkan-font-engine`;
+> `vk_compute` -> `../src-vulkan-compute-engine`; the submodule `first_party/audio_engine` now points to `src-audio-engine`.
+> Run the tests with `cmake -S test-whisper-ui -B build -G Ninja && cmake --build build && ctest --test-dir build`.
 > The rest of this file is the original text and keeps the old paths (history).
 
 # whisper_destilado
