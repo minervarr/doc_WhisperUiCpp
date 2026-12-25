@@ -1,0 +1,23 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Overview and Installation}
+
+\section{What the Application Is}
+whisper\_destilado is a voice transcription program. The person presses one button to record, presses it again to stop, and the text of what was said appears in the window a few seconds later. The speech recognition is done on the person's own computer by whisper.cpp, a C++ port of the Whisper model \parencite{radford2023}; no audio leaves the machine. When a graphics card with Vulkan support is present it does the heavy work, and the central processor takes over when it is not.
+
+The application shows how sure the model was about each passage, lets the person retry a take with a higher quality preset or with a different language without recording again, and saves the transcript as text, SRT, VTT or JSON. The user interface is in Spanish.
+
+\section{Installing on Arch Linux}
+The project ships Arch packages, one for each processor family. A person downloads exactly one file and installs it; nothing else has to be built or configured.
+\begin{itemize}
+  \item \texttt{whisper-destilado-universal}: runs on any 64-bit Intel or AMD processor.
+  \item \texttt{whisper-destilado-v3}: processors from 2013 onward with AVX2 (the usual choice).
+  \item \texttt{whisper-destilado-v4}: processors with AVX-512.
+  \item \texttt{whisper-destilado-zen4}: AMD Zen 4 processors.
+\end{itemize}
+Open the downloaded \texttt{.pkg.tar.zst} file with the system package installer, or install it with \texttt{pacman -U}. The package places the program under \texttt{/opt/whisper\_destilado}, adds a menu entry and an icon, and lists the few system libraries it needs (ALSA, JACK 2, the Vulkan loader, Wayland and xkbcommon); the package manager installs them automatically.
+
+\section{The Model File}
+The package does not include a Whisper model because models are large (one to three gigabytes) and are licensed by their publishers. The person downloads one \texttt{.bin} or \texttt{.gguf} model and tells the program where it is, either by setting \texttt{WHISPER\_MODEL\_DIR} to a folder or \texttt{WHISPER\_MODEL\_PATH} to the exact file, or by copying it into \texttt{/opt/whisper\_destilado/models}. Without a model the window opens and explains that none was found.
+
+\section{Using It}
+Choose the language, the graphics card and the microphone from the three drop-down rows, press \emph{Grabar} to record and \emph{Detener} to stop. While a take is recording or being transcribed the clock and the level indicator move; at every other moment the window is still and the program uses no processor or graphics time. Choose a format, check the file name and press \emph{Guardar} to save, or \emph{Copiar} to put the text on the clipboard.

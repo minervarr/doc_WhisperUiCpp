@@ -1,0 +1,26 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{whisper\_destilado: Manual}
+\author{nava}
+\affiliation{minervarr}
+\documenttype{Technical Report}
+\submissionnote{Framework migration of 2026-12-19}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+whisper\_destilado is a desktop and Android application that records speech from a microphone, transcribes it locally with whisper.cpp, shows how confident the model was, and saves the result as plain text, SRT, VTT or JSON. Its window is drawn by a first-party Vulkan engine. This manual explains what the application is, how to install it from the Arch package, how the code is organised, how to build and test it, and what changed when it moved to the refactored framework on 2026-12-19.
+\end{abstract}
+\tableofcontents
+
+\include{chapters/01-overview}
+\include{chapters/02-architecture}
+\include{chapters/03-build}
+
+\printreferences
+
+\end{document}

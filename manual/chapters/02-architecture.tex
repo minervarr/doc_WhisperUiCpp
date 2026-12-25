@@ -1,0 +1,22 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}
+
+\section{Layers}
+The code is split so that everything that is not drawing can be tested without a window.
+\begin{itemize}
+  \item \texttt{core/} (\texttt{whisper\_core}): settings, model loading, GPU enumeration, transcription, confidence scoring, output formats and the audio capture backends (ALSA, JACK, direct USB, WASAPI, AAudio). It has no user interface dependency.
+  \item \texttt{gui/}: the controller (\texttt{RecorderController}, a state machine for Loading, Ready, Recording, Transcribing and Error), the pure drawing code (\texttt{views.cpp}) and the \texttt{App} class that connects them to a window.
+  \item \texttt{cli/}: a headless command-line program that exercises the same core.
+  \item \texttt{framework/vk\_canvas}: the Vulkan canvas, widget toolkit and application shell (submodule).
+  \item \texttt{framework/vulkan\_font\_engine}: the font engine (submodule, new on 2026-12-19).
+  \item \texttt{first\_party/audio\_engine}, \texttt{third\_party/whisper.cpp}, \texttt{third\_party/soxr}: capture, inference and resampling.
+\end{itemize}
+
+\section{Text}
+Text is drawn with the \emph{Sharp} path of the framework: a \texttt{RasterFont} bakes each glyph once per size into an atlas, and every frame emits one textured quad per glyph. The user interface never rotates or scales text, so the moving-text path (MTSDF) is not used, and the offline exact path is never used. \texttt{gui/fonts.cpp} owns the single font object. Sizes and glyphs that were not pre-baked are baked by the renderer on the next draw, and the application then draws one more frame so they appear.
+
+\section{Frames Are Drawn on Demand}
+The application loop does not draw continuously. It calls \texttt{Host::pump} with the answer of a \texttt{FrameScheduler}: when no frame is owed the process sleeps in the kernel until input, a window event or a frame request wakes it. A frame is requested after input, resizing, a worker-thread event (model loaded, transcription finished) and after a text bake. Only three states keep asking for the next frame while they draw, because something on the screen really moves: Recording (timer and level indicator), Transcribing and Loading. Presentation uses FIFO (vsync), which paces those frames to the display. In every other state an idle window costs nothing; measured on the Release build the process shows 0.0\% processor use after start-up.
+
+\section{Threads}
+Capture, model loading and transcription run on their own threads and report through a thread-safe event queue. The frame loop drains the queue after every wake-up, so the interface never blocks on inference.

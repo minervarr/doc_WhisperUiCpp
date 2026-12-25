@@ -1,0 +1,26 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building, Testing and Changes}
+
+\section{Building}
+Clone with submodules (\texttt{git clone --recurse-submodules}); the font engine brings FreeType and msdfgen as its own submodules. On Linux the build needs a Wayland session, a Vulkan driver, the JACK 2 headers, ALSA, wayland and xkbcommon development files, and the \texttt{slangc} shader compiler. Then \texttt{scripts/linux/build.sh} produces \texttt{build/linux/}. Equivalent CMake: \texttt{cmake -S . -B build -DCMAKE\_BUILD\_TYPE=Release \&\& cmake --build build -j6}. The root \texttt{CMakeLists.txt} sets \texttt{FONT\_ENGINE\_DIR} to \texttt{framework/vulkan\_font\_engine}. Android builds with \texttt{scripts/android/build.sh}, which drives Gradle and the same sources. Because the build compiles whisper.cpp and the Vulkan shaders it takes several minutes.
+
+\section{Testing}
+The executable \texttt{whisper\_tests} holds 56 tests of settings, GPU enumeration, output formats, output paths, transcription helpers, the event queue, audio conversion, file reading and the recorder controller. It is registered with CTest, so \texttt{ctest} in the build directory runs it. A Debug build also produces \texttt{whisper\_ui\_capture}, which renders every interface state to PNG files without a window.
+
+\section{Split into three repositories (2026-12-25)}
+The project is now three sibling repositories: \texttt{src\_WhisperUiCpp} (sources, build files, packaging), \texttt{doc\_WhisperUiCpp} (this manual) and \texttt{test\_WhisperUiCpp} (unit tests and \texttt{whisper\_ui\_capture}). The sentences above keep the old paths as history. Where they now live: \texttt{docs/manual/} is \texttt{manual/} here; \texttt{tests/} and \texttt{tools/ui\_capture/} are in \texttt{test\_WhisperUiCpp}; the engines are siblings of the application (\texttt{../src\_VkCanvasLbLaw}, \texttt{../src\_VulkanFontEngine}, \texttt{../src\_VkCompute}, overridable with \texttt{VK\_CANVAS\_DIR}, \texttt{FONT\_ENGINE\_DIR}, \texttt{VKC\_DIR}). The audio engine stays a submodule at \texttt{first\_party/audio\_engine} but now points to \texttt{src\_AudioEngine}. To test, run \texttt{cmake -S test\_WhisperUiCpp -B build -G Ninja \&\& cmake --build build \&\& ctest --test-dir build}; the variable \texttt{WUI\_SRC\_DIR} (default \texttt{../src\_WhisperUiCpp}) selects the application. Whisper models are never versioned: they go in \texttt{models/} next to the executable, or in the folder given by \texttt{WHISPER\_MODEL\_DIR}, or the file given by \texttt{WHISPER\_MODEL\_PATH}.
+
+\section{Packaging}
+\texttt{packaging/arch/PKGBUILD} builds the four processor variants in one \texttt{makepkg} run from the pushed \texttt{main} branch and produces four \texttt{.pkg.tar.zst} files.
+
+\section{Changes of 2026-12-19}
+The application moved to the refactored framework (vk\_canvas commit 959e32f, font engine commit c7e514a).
+\begin{itemize}
+  \item The font engine is now its own submodule, \texttt{framework/vulkan\_font\_engine}, selected with \texttt{FONT\_ENGINE\_DIR}; vk\_canvas no longer contains it.
+  \item Text left the canvas: the code links \texttt{vk\_canvas\_text} and calls \texttt{TextCanvas::of(canvas)}. The deprecated \texttt{vk\_canvas\_core} alias was replaced by \texttt{vk\_canvas\_engine}, \texttt{vk\_canvas\_text} and \texttt{vk\_canvas\_ui}.
+  \item The old curve font plus MSDF atlas (with its cache file) was replaced by one \texttt{RasterFont} on the Sharp path; the host bake loop does not exist.
+  \item Shader lists follow the move: composite, tiling and coverage come from \texttt{vk\_canvas/shaders\_src}, and only \texttt{msdf\_*} come from the font engine.
+  \item The frame loop was rewritten to render on demand with \texttt{FrameScheduler}; the 16\,ms sleep loop was removed.
+  \item \texttt{whisper\_tests} is registered with CTest.
+  \item The Arch package takes the font engine licences from their new location.
+\end{itemize}
