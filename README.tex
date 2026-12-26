@@ -1,0 +1,262 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{quote}
+\textbf{SPLIT LAYOUT (2026-12-25).} This project is now three sibling repositories:
+\texttt{src\_WhisperUi} (code, build, packaging), \texttt{doc\_WhisperUi} (this README, \texttt{manual/}, \texttt{notes/}),
+\texttt{test\_WhisperUi} (\texttt{tests/}, \texttt{tools/ui\_capture/}, root CMake that builds and tests everything).
+Old path -\textgreater{} new path: \texttt{docs/manual/} -\textgreater{} \texttt{doc\_WhisperUi/manual/}; \texttt{packaging/arch/README.md} -\textgreater{}
+\texttt{doc\_WhisperUi/notes/packaging\_arch/README.md}; \texttt{tests/} and \texttt{tools/ui\_capture/} -\textgreater{} \texttt{test\_WhisperUi/};
+\texttt{Vk\_Canvas\_Lb\_LAW} -\textgreater{} \texttt{../src\_VkCanvasLbLaw}; \texttt{vulkan\_font\_engine} -\textgreater{} \texttt{../src\_VulkanFontEngine};
+\texttt{vk\_compute} -\textgreater{} \texttt{../src\_VkCompute}; the submodule \texttt{first\_party/audio\_engine} now points to \texttt{src\_AudioEngine}.
+Run the tests with \texttt{cmake\ -S\ test\_WhisperUi\ -B\ build\ -G\ Ninja\ \&\&\ cmake\ -\/-build\ build\ \&\&\ ctest\ -\/-test-dir\ build}.
+The rest of this file is the original text and keeps the old paths (history).
+\end{quote}
+
+\section{whisper\_destilado}\label{whisper_destilado}
+
+Cross-platform (Linux + Windows + Android) voice transcription app on
+\href{https://github.com/ggml-org/whisper.cpp}{whisper.cpp} with a Vulkan UI
+(vk\_canvas). Record from a real device, transcribe locally (GPU via Vulkan,
+CPU fallback), inspect confidence, save as txt/srt/vtt/json.
+
+\subsection{Build}\label{build}
+
+\textbf{Linux} (Wayland session, Vulkan driver, \texttt{jack2} dev headers --- \emph{never}
+pipewire-jack ---, \texttt{alsa-lib}, \texttt{wayland-client}/\texttt{xkbcommon}, slangc):
+
+\begin{verbatim}
+(from test_WhisperUi)  scripts/linux/build.sh   # -> build/linux/
+\end{verbatim}
+
+\textbf{Windows} (MSVC BuildTools + Vulkan SDK):
+
+\begin{verbatim}
+(from test_WhisperUi)  scripts\windows\build.bat   # -> build\windows\
+\end{verbatim}
+
+\textbf{Android} (JDK + Android SDK platform 36 + NDK 29.0.14206865):
+
+\begin{verbatim}
+(from src_android_WhisperUi)  scripts/build.sh   # -> app/build/outputs/apk/release/
+\end{verbatim}
+
+\texttt{-\/-abi\ arm64-v8a} builds a single ABI instead of all three, \texttt{debug}
+selects \texttt{assembleDebug}, \texttt{-\/-clean} wipes the Gradle and native build trees.
+The Android build is standalone: its CMake builds the
+\texttt{ui\_min\_text\_size.gen.h} generator with the host compiler when no desktop
+build tree exists, so no Linux/Windows build is needed first. Release APKs
+are unsigned (there is no signing config in \texttt{src\_android\_WhisperUi/app/build.gradle});
+\texttt{debug} produces a debug-signed APK you can install directly.
+
+\subsection{Model}\label{model}
+
+Default: put one whisper model (\texttt{.bin} or \texttt{.gguf}, e.g. \texttt{ggml-large-v3.bin})
+into \texttt{models/} next to the executable (\texttt{build/linux/models/}). First one in
+alphabetical order wins.
+
+To keep models somewhere else instead (e.g. a package install where
+\texttt{\textless{}exe\_dir\textgreater{}/models} is root-owned, or just a shared \texttt{\textasciitilde{}/Models} folder), set
+one of these before starting the app --- checked in this order, both bypass
+\texttt{\textless{}exe\_dir\textgreater{}/models} entirely:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{WHISPER\_MODEL\_PATH=/path/to/exact-model.bin} --- use exactly this file.
+\item
+  \texttt{WHISPER\_MODEL\_DIR=/path/to/folder} --- scan this folder instead (same
+  alphabetical-first rule).
+\end{itemize}
+
+\subsubsection{\texorpdfstring{Optional: embed the model into the binaries (no \texttt{models/} folder needed)}{Optional: embed the model into the binaries (no models/ folder needed)}}\label{optional-embed-the-model-into-the-binaries-no-models-folder-needed}
+
+\texttt{-DWHISPER\_EMBED\_MODEL=ON} bakes a model into every executable --- the app then
+works out of the box on any machine, no model file to ship or resolve. With it:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build/linux\_native }\DataTypeTok{\textbackslash{}}
+    \AttributeTok{{-}DWHISPER\_EMBED\_MODEL}\OperatorTok{=}\NormalTok{ON }\DataTypeTok{\textbackslash{}}
+    \AttributeTok{{-}DWHISPER\_EMBED\_MODEL\_PATH}\OperatorTok{=}\NormalTok{/path/to/ggml{-}large{-}v3.bin}
+\end{Highlighting}
+\end{Shaded}
+
+If \texttt{WHISPER\_EMBED\_MODEL\_PATH} is left empty, the first \texttt{models/*.bin\textbar{}*.gguf}
+(of the project, not the build dir) is used. Trade-offs:
+
+\begin{itemize}
+\tightlist
+\item
+  each binary grows by the model size (large-v3 ≈ 3 GB) and link time goes up;
+\item
+  an explicit \texttt{-m/-\/-model} still wins and loads a real file;
+\item
+  GNU linkers only (Linux/Android native): \texttt{ld\ -r\ -b\ binary} + \texttt{llvm-objcopy};
+  on Windows configure aborts with a clear message (keep using \texttt{models/} there).
+  Default is \texttt{OFF} (the resolution rules above apply).
+\end{itemize}
+
+\subsection{Binaries}\label{binaries}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Binary & What \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{whisper\_destilado} & the GUI (raw Wayland / raw Win32 hosts, vk\_canvas rendering) \\
+\texttt{whisper\_destilado\_cli} & headless: `\textless audio.(wav \\
+\texttt{whisper\_tests} & unit tests (stdlib harness) \\
+\end{longtable}
+}
+
+\texttt{whisper\_destilado\ -\/-selftest} runs the headless model+pipeline proof.
+
+\subsubsection{CLI output}\label{cli-output}
+
+Transcribing a file with no output flags writes \textbf{all} formats into a folder
+beside it: \texttt{My\ Talk.wav} → \texttt{myTalkWAV/} containing
+\texttt{myTalkWAV.txt\textbar{}srt\textbar{}vtt\textbar{}lrc\textbar{}csv\textbar{}tsv\textbar{}json\textbar{}json-full}. The folder name is the
+file stem in lowerCamelCase with the original extension uppercased and
+appended. An existing folder is reused and its transcript files overwritten.
+
+\texttt{-o\textless{}fmt\textgreater{}} writes only the chosen formats into the same folder; \texttt{-\/-output\ \textless{}fmt\textgreater{}}
+keeps the old single-format-to-stdout behavior for pipes.
+
+\subsection{Capture backends}\label{capture-backends}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Backend & OS & Path to the hardware \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ALSA & Linux & direct \texttt{hw:} device, no sound server (Audacity-style) \\
+JACK2 & Linux & client of the running \texttt{jackd} you started (e.g. qjackctl); real libjack only, \textbf{never pipewire-jack} \\
+USB DAC & both & libusb straight to the device (UAC1/UAC2) via first\_party/audio\_engine \\
+WASAPI & Windows & shared-mode event-driven, AUTOCONVERTPCM to 16 kHz mono float \\
+\end{longtable}
+}
+
+\subsection{Layout}\label{layout}
+
+\begin{verbatim}
+src_WhisperUi/          core/ (portable core)  gui/ (shared vk_canvas GUI)  cmake/  third_party/  first_party/src_AudioEngine
+test_WhisperUi/         tests/, cli/ (headless CLI), tools/ui_capture, scripts/{linux,windows}, windows/resources, packaging/arch
+src_android_WhisperUi/  Android platform repo (contains src_WhisperUi as a submodule): src/main.cc, Gradle, scripts/build.sh
+doc_WhisperUi/          this documentation
+\end{verbatim}
+
+Commits/pushes go through \texttt{./git\_wrapper} --- never plain \texttt{git\ commit}.
+
+\end{document}

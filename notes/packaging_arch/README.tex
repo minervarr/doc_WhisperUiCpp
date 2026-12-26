@@ -1,0 +1,284 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Arch packages}\label{arch-packages}
+
+Four microarchitecture variants, built in one pass, meant to be \textbf{uploaded}.
+Each is self-contained: a person downloads exactly one file and installs it.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}packages}     \CommentTok{\# {-}\textgreater{} dist/linux/*.pkg.tar.zst}
+\end{Highlighting}
+\end{Shaded}
+
+or directly:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ packaging/arch}
+\ExtensionTok{makepkg}                                  \CommentTok{\# all four {-}{-} makepkg 7.x has no}
+                                          \CommentTok{\# per{-}split{-}package build flag}
+\end{Highlighting}
+\end{Shaded}
+
+Builds the last \textbf{pushed} commit on \texttt{main}, not your working tree. Commit and
+push first with \texttt{./git\_wrapper\ save} (or plain \texttt{git\ push}, including
+submodules) --- a parent commit pointing at unpushed submodule commits fails in
+\texttt{prepare()}.
+
+\subsection{For whoever downloads one}\label{for-whoever-downloads-one}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ pacman }\AttributeTok{{-}U}\NormalTok{ whisper{-}destilado{-}v3{-}0.1.0.rNN.gXXXXXXX{-}1{-}x86\_64.pkg.tar.zst}
+\end{Highlighting}
+\end{Shaded}
+
+Then point it at a model --- nothing is shipped, models run 1-3+ GB and are
+separately licensed. Preferred, no \texttt{sudo} needed (put it wherever you like):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{export} \VariableTok{WHISPER\_MODEL\_DIR}\OperatorTok{=}\NormalTok{\textasciitilde{}/Models/whisper       }\CommentTok{\# or WHISPER\_MODEL\_PATH=/exact/file.bin}
+\end{Highlighting}
+\end{Shaded}
+
+or, without touching your shell profile, drop it into the read-only install
+(needs \texttt{sudo} once per model):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ cp ggml{-}large{-}v3{-}turbo.bin /opt/whisper\_destilado/models/}
+\end{Highlighting}
+\end{Shaded}
+
+Which one to pick:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Package & Needs & Who \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{whisper-destilado-universal} & nothing & \textbf{any} x86-64 CPU --- the safe choice \\
+\texttt{whisper-destilado-v3} & AVX2, BMI2 & Intel Haswell (2013+), AMD Zen (2017+) --- what the project has always shipped \\
+\texttt{whisper-destilado-v4} & AVX-512 & Intel Skylake-X / Ice Lake+, AMD Zen 4+ \\
+\texttt{whisper-destilado-zen4} & Zen 4 tuning & AMD Ryzen 7000 / EPYC Genoa \\
+\end{longtable}
+}
+
+None of this affects GPU inference --- that always runs through Vulkan
+(\texttt{GGML\_VULKAN}, forced on regardless of variant). The level only changes
+ggml\textquotesingle s CPU kernels (mel spectrogram, resampling, any op without a Vulkan
+path).
+
+They can check what their CPU supports without installing anything:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{/lib/ld{-}linux{-}x86{-}64.so.2} \AttributeTok{{-}{-}help} \KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}A4} \StringTok{\textquotesingle{}Subdirectories of glibc{-}hwcaps\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+Levels marked \texttt{(supported,\ searched)} will run. If in doubt, \texttt{universal}.
+
+All four \texttt{provide} and \texttt{conflict} with \texttt{whisper-destilado}, so pacman refuses
+to hold two at once and swapping variants is a single \texttt{pacman\ -U}.
+
+\subsection{What gets installed}\label{what-gets-installed}
+
+\begin{verbatim}
+/opt/whisper_destilado/          root:root, read-only
+  whisper_destilado  assets/shaders/  assets/fonts/  models/ (empty)
+/usr/bin/whisper_destilado       -> symlink into the above
+/usr/share/applications/whisper-destilado.desktop
+/usr/share/icons/hicolor/scalable/apps/whisper-destilado.svg
+/usr/share/licenses/whisper-destilado-<variant>/
+
+~/.config/whisper_destilado/     theirs; survives `pacman -R`
+  settings.ini
+\end{verbatim}
+
+\textbf{\texttt{/usr/bin/whisper\_destilado} is a symlink, not a wrapper script.}
+\texttt{readlink("/proc/self/exe")} resolves symlinks, so \texttt{inference::exe\_dir()}
+(\texttt{core/model\_loader.cpp}) still reports \texttt{/opt/whisper\_destilado/}. Nothing
+else is needed --- settings already go to \texttt{\$XDG\_CONFIG\_HOME} /
+\texttt{\textasciitilde{}/.config/whisper\_destilado/} on their own (\texttt{core/settings.cpp}), so there is
+no read-only-vs-writable split to engineer here the way Matrix\_Player needed
+one for its database and atlas cache.
+
+\textbf{\texttt{\textless{}exe\_dir\textgreater{}/models/} is the fallback, not the only option.} \texttt{ModelLoader}
+(\texttt{core/model\_loader.cpp}) checks \texttt{WHISPER\_MODEL\_PATH} (exact file) then
+\texttt{WHISPER\_MODEL\_DIR} (folder, same alphabetical-first pick) before falling
+back to \texttt{\textless{}exe\_dir\textgreater{}/models/} --- i.e. \texttt{/opt/whisper\_destilado/models/} for this
+package, which is root-owned and needs \texttt{sudo} to populate. Setting either env
+var points the app at a folder the user actually owns instead.
+
+\textbf{There are no \texttt{install()} rules in the tree}, so \texttt{package()} does all the
+work by hand. Do not switch to \texttt{cmake\ -\/-install}: soxr and freetype register
+their own install rules into the top-level install set, so it would install
+\emph{their} headers and libraries and not \texttt{whisper\_destilado}.
+
+\subsection{Build flags}\label{build-flags}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Flag & Why \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{-DWHISPER\_ARCH\_LEVEL=} \emph{(per variant)} & \texttt{universal}/\texttt{v3}/\texttt{v4}/\texttt{znver4}; see the root \texttt{CMakeLists.txt}. \\
+\texttt{-DVCE\_SLANGC=...} & \texttt{slangc} is required at build time; no \texttt{.spv} is committed, and \texttt{VceShaders.cmake} otherwise falls back to a hardcoded Windows path. AUR has it as \texttt{shader-slang} (\texttt{/opt/shader-slang/bin/slangc}, not on \texttt{PATH}). \\
+\end{longtable}
+}
+
+\textbf{\texttt{-march=native} is deliberately never used here.} It bakes in whatever the
+build machine supports and SIGILLs on anything older --- fine for a local
+install (\texttt{scripts/linux/build.sh}\textquotesingle s interactive menu offers it), never for an
+upload.
+
+\subsection{check()}\label{check}
+
+Runs \texttt{whisper\_tests} once \textbf{per variant}, straight from each
+\texttt{build-\textless{}variant\textgreater{}/} --- no separate Debug tree needed, since the target already
+builds as part of a normal Release configure here (unlike Matrix\_Player\textquotesingle s
+Debug-gated \texttt{dsp\_null\_test}).
+
+A variant this machine cannot execute dies with SIGILL and is reported
+\texttt{SKIPPED}, never folded into "passed".
+
+\subsection{Cost}\label{cost}
+
+Four full Release builds, roughly 20-30 minutes. There is no sharing to be
+had: changing the arch level invalidates everything, including the in-tree
+ggml/whisper.cpp, soxr and freetype builds. The split package does at
+least share one clone and one submodule fetch across all four.
+
+\subsection{Known deviations from Arch policy}\label{known-deviations-from-arch-policy}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{prepare()} touches the network} (\texttt{git\ submodule\ update\ -\/-init\ -\/-recursive}). Four submodules up to four levels deep (\texttt{vk\_canvas} -\textgreater{}
+  \texttt{vulkan\_font\_engine} -\textgreater{} \texttt{freetype}); the full \texttt{git\ config\ submodule.*.url}
+  dance is not worth writing for a release build run by hand. This is what
+  makes it unsuitable for the AUR as written.
+\item
+  \textbf{\texttt{makepkg} clones this repo into \texttt{build/packaging/src/}} (set via
+  \texttt{SRCDEST} in \texttt{scripts/linux/build.sh\ -\/-packages}, gitignored via the root
+  \texttt{build/} pattern --- see \texttt{packaging/arch/.gitignore} for the by-hand
+  fallback). A copy of the tree does live under \texttt{build/} while building;
+  nothing depends on its exact location.
+\end{itemize}
+
+\end{document}
