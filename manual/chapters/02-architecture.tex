@@ -6,7 +6,7 @@ The code is split so that everything that is not drawing can be tested without a
 \begin{itemize}
   \item \texttt{core/} (\texttt{whisper\_core}): settings, model loading, GPU enumeration, transcription, confidence scoring, output formats and the audio capture backends (ALSA, JACK, direct USB, WASAPI, AAudio). It has no user interface dependency.
   \item \texttt{gui/}: the controller (\texttt{RecorderController}, a state machine for Loading, Ready, Recording, Transcribing and Error), the pure drawing code (\texttt{views.cpp}) and the \texttt{App} class that connects them to a window.
-  \item \texttt{cli/}: a headless command-line program that exercises the same core.
+  \item \texttt{cli/} (now in \texttt{test\_WhisperUi}): a headless command-line program that exercises the same core.
   \item \texttt{framework/vk\_canvas}: the Vulkan canvas, widget toolkit and application shell (submodule).
   \item \texttt{framework/vulkan\_font\_engine}: the font engine (submodule, new on 2026-12-19).
   \item \texttt{first\_party/audio\_engine}, \texttt{third\_party/whisper.cpp}, \texttt{third\_party/soxr}: capture, inference and resampling.

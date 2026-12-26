@@ -21,19 +21,19 @@ CPU fallback), inspect confidence, save as txt/srt/vtt/json.
 pipewire-jack —, `alsa-lib`, `wayland-client`/`xkbcommon`, slangc):
 
 ```
-scripts/linux/build.sh          # -> build/linux/
+(from test_WhisperUi)  scripts/linux/build.sh   # -> build/linux/
 ```
 
 **Windows** (MSVC BuildTools + Vulkan SDK):
 
 ```
-scripts\windows\build.bat       # -> build\windows\
+(from test_WhisperUi)  scripts\windows\build.bat   # -> build\windows\
 ```
 
 **Android** (JDK + Android SDK platform 36 + NDK 29.0.14206865):
 
 ```
-scripts/android/build.sh        # -> android/app/build/outputs/apk/release/
+(from src_android_WhisperUi)  scripts/build.sh   # -> app/build/outputs/apk/release/
 ```
 
 `--abi arm64-v8a` builds a single ABI instead of all three, `debug`
@@ -41,7 +41,7 @@ selects `assembleDebug`, `--clean` wipes the Gradle and native build trees.
 The Android build is standalone: its CMake builds the
 `ui_min_text_size.gen.h` generator with the host compiler when no desktop
 build tree exists, so no Linux/Windows build is needed first. Release APKs
-are unsigned (there is no signing config in `android/app/build.gradle`);
+are unsigned (there is no signing config in `src_android_WhisperUi/app/build.gradle`);
 `debug` produces a debug-signed APK you can install directly.
 
 ## Model
@@ -112,13 +112,10 @@ keeps the old single-format-to-stdout behavior for pipes.
 ## Layout
 
 ```
-core/         portable app core (settings, inference, capture seam, formats)
-cli/  gui/    headless proof · vk_canvas app (hosts in gui/os/)
-framework/    vk_canvas (THE UI framework, submodule)
-first_party/  audio_engine (minervarr, modifiable, submodule)
-third_party/  whisper.cpp · soxr (submodules) · dr_libs (vendored, read-only)
-scripts/      per-OS cmake build entries
-tests/        unit tests
+src_WhisperUi/          core/ (portable core)  gui/ (shared vk_canvas GUI)  cmake/  third_party/  first_party/src_AudioEngine
+test_WhisperUi/         tests/, cli/ (headless CLI), tools/ui_capture, scripts/{linux,windows}, windows/resources, packaging/arch
+src_android_WhisperUi/  Android platform repo (contains src_WhisperUi as a submodule): src/main.cc, Gradle, scripts/build.sh
+doc_WhisperUi/          this documentation
 ```
 
 Commits/pushes go through `./git_wrapper` — never plain `git commit`.

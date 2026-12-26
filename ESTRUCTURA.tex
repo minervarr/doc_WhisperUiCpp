@@ -2,13 +2,12 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \begin{document}
-\section*{whisper-ui: repository structure}
-Every project has three repositories: source (code and license only), tests and documentation.
+\section*{WhisperUi: repository structure}
+Three repositories plus one platform repository.
 \begin{itemize}
-\item \texttt{src_WhisperUi}: main source (portable code and the default Linux build);
-\item \texttt{test_WhisperUi}: tests, examples, prototypes and demonstration applications (not products);
-\item \texttt{doc_WhisperUi}: documentation.
-\item \texttt{src_android_WhisperUi}: platform repository, mounted as a git submodule of \texttt{src_WhisperUi} at \texttt{android} (same path as before, so no build path changed).
+\item \texttt{src\_WhisperUi}: essential code only (\texttt{core/}, \texttt{gui/}, \texttt{cmake/}), \texttt{LICENSE} and \texttt{ESSENCE.tex}. Bundles whisper.cpp, soxr, the shared fonts and \texttt{first\_party/src\_AudioEngine} as submodules.
+\item \texttt{test\_WhisperUi}: unit tests, the headless CLI (\texttt{cli/}), the UI snapshot tool, the Linux and Windows build scripts, the Windows resources and the Arch packaging. It holds the top-level build that compiles \texttt{src\_WhisperUi}.
+\item \texttt{doc\_WhisperUi}: documentation.
+\item \texttt{src\_android\_WhisperUi}: Android platform repository. It contains \texttt{src\_WhisperUi} as a submodule (at \texttt{src\_WhisperUi}) and owns the Gradle project, the native entry point \texttt{src/main.cc}, the Java activity and \texttt{scripts/build.sh}. No platform repository exists inside \texttt{src\_WhisperUi} any more.
 \end{itemize}
-To build a platform, initialise its submodule (\texttt{git submodule update --init <path>}) and build from that folder; a clone without submodules contains no code of other platforms.
 \end{document}
