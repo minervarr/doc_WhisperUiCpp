@@ -5,10 +5,10 @@
 \section*{whisper-ui: repository structure}
 Every project has three repositories: source (code and license only), tests and documentation.
 \begin{itemize}
-\item \texttt{src-whisper-ui}: main source (portable code and the default Linux build);
-\item \texttt{test-whisper-ui}: tests, examples, prototypes and demonstration applications (not products);
-\item \texttt{doc-whisper-ui}: documentation.
-\item \texttt{src-android-whisper-ui}: platform repository, mounted as a git submodule of \texttt{src-whisper-ui} at \texttt{android} (same path as before, so no build path changed).
+\item \texttt{src_WhisperUi}: main source (portable code and the default Linux build);
+\item \texttt{test_WhisperUi}: tests, examples, prototypes and demonstration applications (not products);
+\item \texttt{doc_WhisperUi}: documentation.
+\item \texttt{src_android_WhisperUi}: platform repository, mounted as a git submodule of \texttt{src_WhisperUi} at \texttt{android} (same path as before, so no build path changed).
 \end{itemize}
 To build a platform, initialise its submodule (\texttt{git submodule update --init <path>}) and build from that folder; a clone without submodules contains no code of other platforms.
 \end{document}
